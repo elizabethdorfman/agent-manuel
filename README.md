@@ -1,8 +1,8 @@
 # Agent Manuel does your manual testing.
 
-Agent Manuel records browser states, collects alignment evidence and reviews a journey against UX questions. Use the [UX review guide](docs/UX-REVIEW.md) to compare a new recording with the previous findings. You can use a local reviewer or explicitly send selected screenshots to a vision model through OpenRouter.
+Agent Manuel records browser states, collects alignment evidence and reviews images, media sequences, sections, pages and journeys against UX rules. Use the [UX review guide](docs/UX-REVIEW.md) to compare a new recording with the previous findings. You can use a local reviewer or explicitly send selected screenshots to a vision model through OpenRouter.
 
-The review questions cover the experience across screens. They are separate from the individual measurement checks in `checks/catalog.json`. See the [vision](docs/VISION.md) and [roadmap](docs/ROADMAP.md) for the broader plan.
+The reviewer explains what a viewer would understand from each piece and checks whether its content and design support that story. Use `--checks` for detailed interaction checks. They are separate from the individual measurement checks in `checks/catalog.json`. See the [vision](docs/VISION.md) and [roadmap](docs/ROADMAP.md) for the broader plan.
 
 ## The report exposes what the page rendered.
 

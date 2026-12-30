@@ -102,3 +102,44 @@ test('CLI passes only unresolved questions to the next round',async t=>{
   assert.equal(second.status,0,second.stderr);
   assert.equal((await read('two/prompt.json')).prompt.previousConcerns[0].reason,fail.reason);
 });
+
+test('review a single image without forcing a navigation or a next action',async t=>{
+  const {dir}=await fixture(t);
+  const run=await evidence({dir,imageFile:'A.png',goal:'Recognize earnings.'});
+  assert.equal(run.subjects.purpose.scope,'image');
+  assert.ok(run.rubric.meaning && !run.rubric.flow);
+  const answers=Object.keys(run.rubric).map(id=>({...pass,id}));
+  assert.throws(()=>validate(run,{answers}),/takeaway/);
+  answers[0].takeaway='My pay increased this quarter.';
+  assert.equal(validate(run,{answers})[0].takeaway,answers[0].takeaway);
+});
+
+test('give each piece a separate judgment and restrict citations to its frames',async t=>{
+  const {dir,goal,path,viewport}=await fixture(t);
+  const pieces=[{id:'intro',name:'Introduction',scope:'section',frames:[1]},
+    {id:'final',name:'Closing page',scope:'page',frames:[2]}];
+  const run=await evidence({dir,goal,path,viewport,pieces});
+  assert.equal(Object.keys(run.rubric).length,12);
+  assert.ok(run.rubric['intro.connection']&&run.rubric['final.direction']);
+  const answers=Object.entries(run.subjects).map(([id,p])=>({...pass,id,frames:p.frames,
+    takeaway:'I can answer before I continue.'}));
+  const report=await review(run,{judge:async()=>({answers})});
+  assert.equal(report.state,'passed');
+  answers[0].frames=[2];
+  assert.throws(()=>validate(run,{answers}),/Wrong evidence/);
+  await assert.rejects(evidence({dir,goal,path,viewport,pieces:[pieces[0],pieces[0]]}),/unique/);
+  await assert.rejects(evidence({dir,goal,path,viewport,pieces:[{...pieces[0],frames:[3]}]}),/ordered/);
+  const other=await evidence({dir,goal,path,viewport,scope:'page'});
+  assert.throws(()=>instructions(other,report),/Keep/);
+});
+
+test('one still cannot prove a media sequence',async t=>{
+  const {dir}=await fixture(t);
+  const run=await evidence({dir,imageFile:'A.png',scope:'media',goal:'Understand a sequence.'});
+  const answers=Object.keys(run.rubric).map(id=>({...pass,id,takeaway:'An empty field is visible.'}));
+  assert.throws(()=>validate(run,{answers}),/two frames/);
+  Object.assign(answers.at(-1),{verdict:'unknown',retest:'Show the later frames.'});
+  const result=await review(run,{judge:async()=>({answers})});
+  assert.equal(result.state,'needs evidence');
+  assert.equal(result.pending[0].subject.rule,'sequence');
+});

@@ -2,7 +2,40 @@
 
 Record a test flow with Agent Manuel. Open the run’s `ledger.json` and choose up to twelve state keys connected by passed edges. Use one viewport per review. A list of unrelated pages cannot show whether a sequence makes sense.
 
-The default questions cover flow, focus, ways to answer questions, consistency between steps, visible feedback, recovery, readability and task completion. To replace them, pass `--questions questions.json` with a JSON object such as `{"flow":"Does the sequence make sense?", "reply":"Can I answer the question?"}`. Keep the IDs stable.
+## Start with the story.
+
+The reviewer first writes one sentence in the viewer’s own words explaining what they understood. It tests the visible evidence against five shared rules.
+
+1. **Give each piece one purpose.** Someone seeing it for the first time should be able to say what it means.
+2. **Tell one coherent story.** The words, illustrations, numbers and controls should support the same idea.
+3. **Make the important thing stand out.** The order in which people notice things should help them understand the message.
+4. **Provide enough context.** Readers should know what a number represents, when it applies and what they can compare it with.
+5. **Deliver what the opening promises.** Give the viewer a clear insight, feeling or decision. A purely informational image can be complete on its own.
+
+A sixth rule depends on the subject. An image should reinforce the message. A media sequence should develop an idea. A section should connect to its surroundings. A page should lead to a meaningful conclusion or choice. A journey should progress toward an outcome.
+
+For example, an earnings illustration may look clear on its own while the surrounding page suggests that changing a slider answers a personal reflection. Review those two subjects separately. One passing result cannot cancel another subject’s failure.
+
+A single recorded state defaults to a page and a longer path defaults to a journey. Use `--scope image`, `--scope media`, `--scope section`, `--scope page` or `--scope journey` to choose explicitly. For a standalone PNG, use the following command.
+
+```sh
+node bin/agent-manuel.mjs review --image illustration.png --goal 'Understand quarterly earnings.' --prepare --out illustration-review
+```
+
+For multiple subjects in one review, pass `--pieces pieces.json` with up to five named subjects. Frame numbers start at one and refer to the selected path. Name the visible region precisely. The reviewer receives the full selected frames and may cite only the assigned frames for each subject. Crop sensitive material before including it. Media review uses ordered stills. Audio and exact timing remain unverified.
+
+```json
+[
+  {"id":"art","name":"The earnings illustration","scope":"image","frames":[1]},
+  {"id":"note","name":"The reflection below the illustration","scope":"section","frames":[1,3]},
+  {"id":"summary","name":"The spending page","scope":"page","frames":[2]},
+  {"id":"lesson","name":"The full exercise","scope":"journey","frames":[1,2,3]}
+]
+```
+
+Keep the same subjects in subsequent rounds. A missing judgment, a missing takeaway or a citation outside the named frames makes the review invalid.
+
+Use `--checks` for a separate detailed inspection of flow, focus, ways to answer questions, consistency, feedback, recovery, readability and completion. Use `--questions questions.json` for a custom set such as `{"flow":"Does the sequence make sense?", "reply":"Can I answer the question?"}`. Keep the IDs stable.
 
 ## Prepare an offline review.
 
