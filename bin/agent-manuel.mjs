@@ -9,6 +9,7 @@ import { run } from '../src/runner/index.mjs';
 import { normalizeConfig, DEFAULT_SAFETY } from '../src/runner/safety.mjs';
 
 const USAGE = `Usage:
+  agent-manuel review --help
   agent-manuel run --app <config.json> [options]
   agent-manuel run --url <url or local .html file> [options]
 
@@ -24,6 +25,10 @@ Options:
   --json              print events as JSON lines instead of progress lines`;
 
 const [command, ...rest] = process.argv.slice(2);
+if (command === "review") {
+  try { await (await import('./review.mjs')).main(rest); }
+  catch (error) { console.error(error.message); process.exitCode = 2; }
+} else {
 if (command !== 'run') { console.error(USAGE); process.exit(command ? 2 : 0); }
 const opts = { viewport: [] };
 const flags = new Set(['--no-sandbox', '--quiet', '--json']);
@@ -70,3 +75,4 @@ const ac = new AbortController();
 process.once('SIGINT', () => { console.error('\nStopping after the current action; the report will still be written.'); ac.abort(); });
 const result = await run(cfg, { out, chromePath: opts.chrome, noSandbox: opts['no-sandbox'], print, signal: ac.signal });
 process.exitCode = result.status === 'error' ? 1 : 0;
+}
