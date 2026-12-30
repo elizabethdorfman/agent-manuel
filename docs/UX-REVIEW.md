@@ -37,6 +37,14 @@ Keep the same subjects in subsequent rounds. A missing judgment, a missing takea
 
 Use `--checks` for a separate detailed inspection of flow, focus, ways to answer questions, consistency, feedback, recovery, readability and completion. Use `--questions questions.json` for a custom set such as `{"flow":"Does the sequence make sense?", "reply":"Can I answer the question?"}`. Keep the IDs stable.
 
+## Check a design against earlier feedback.
+
+The [guided review questions](../examples/guided-review/questions.json) pair fifteen design principles with earlier examples and a specific test. The examples describe feedback on a financial dashboard. They contain no screenshots, account records or identity details. The examples help a reviewer decide what to inspect. They do not count as evidence that a new design works.
+
+Pass `--questions examples/guided-review/questions.json` to use them. For a shorter review, copy only the relevant entries into a local JSON object and pass that file. Choose the same questions for each round. For instance, to review the opening pair of screens, select purpose, period, navigation, clutter and copy. When the capture cannot show a behavior, mark it unknown and request the missing observation.
+
+Keep proposed changes separate from approved examples. Before training a model, compare its judgments with human reviews on screens the model has not seen as examples. Track missed issues and incorrect flags separately. No training happens during a review.
+
 ## Prepare an offline review.
 
 Use Node 22 or later. Replace the sample paths and keys with the ones from your recording. Each output directory must be new.

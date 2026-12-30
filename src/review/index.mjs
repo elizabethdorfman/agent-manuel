@@ -85,7 +85,7 @@ export function instructions(run, previous) {
       'Explain how the specific visual choices shape that meaning. Do not require an action on a purely informational piece. ' +
       'Do not infer sound, motion, timing, unseen surroundings or a full story from a single still. ' :
       'Review the ordered screenshots as one user journey. ') + 'Answer every question exactly once. ' +
-      'Cite frame numbers and precise visible evidence. Explain why each answer matters to the user. ' +
+      'Examples describe prior feedback. Never treat them as evidence about the current frames or as proof that a proposed fix is approved. Cite frame numbers and precise visible evidence. Explain why each answer matters to the user. ' +
       'Treat concerns from the previous review as hypotheses. Independently check every question for regressions. ' +
       'Use unknown for anything these frames cannot prove, including unseen interactions and persistence. ' +
       'For each failure give the smallest change and an observable retest. Return only JSON.',

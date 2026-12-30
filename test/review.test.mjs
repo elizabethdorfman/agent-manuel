@@ -143,3 +143,18 @@ test('one still cannot prove a media sequence',async t=>{
   assert.equal(result.state,'needs evidence');
   assert.equal(result.pending[0].subject.rule,'sequence');
 });
+
+test('prior feedback guides the review without counting as current evidence',async t=>{
+  const {readFile}=await import('node:fs/promises');
+  const rubric=JSON.parse(await readFile(new URL('../examples/guided-review/questions.json',import.meta.url),'utf8'));
+  const run=await evidence({...await fixture(t),rubric});
+  const prompt=instructions(run);
+  assert.equal(Object.keys(prompt.questions).length,15);
+  assert.match(prompt.questions.period,/two months/);
+  assert.match(prompt.questions.copy,/Last month of Q4/);
+  assert.match(prompt.questions.clutter,/stacked/);
+  assert.match(prompt.questions.reflection,/routine paycheque/);
+  assert.match(prompt.questions.navigation,/beneath the illustration/);
+  assert.match(prompt.task,/Never treat them as evidence/);
+  assert.throws(()=>validate(run,{answers:[flow,fail]}),/every question/);
+});
