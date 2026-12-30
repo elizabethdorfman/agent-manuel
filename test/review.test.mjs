@@ -149,7 +149,8 @@ test('prior feedback guides the review without counting as current evidence',asy
   const rubric=JSON.parse(await readFile(new URL('../examples/guided-review/questions.json',import.meta.url),'utf8'));
   const run=await evidence({...await fixture(t),rubric});
   const prompt=instructions(run);
-  assert.equal(Object.keys(prompt.questions).length,17);
+  assert.equal(Object.keys(prompt.questions).length,18);
+  assert.match(prompt.questions.visualContinuity,/directly on the background/);
   assert.match(prompt.questions.alignment,/15 pixels left/);
   assert.match(prompt.questions.identity,/calculator appeared/);
   assert.match(prompt.questions.period,/two months/);
