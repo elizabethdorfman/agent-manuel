@@ -1,12 +1,8 @@
 # Agent Manuel does your manual testing.
 
-Agent Manuel is a QA runner in progress. The goal is to explore every screen and state of an app, check each one with real browser measurements and an AI judge, and report what it reached and what's broken. Today it ships its first piece: alignment evidence (check UI06), described below.
+Agent Manuel records browser states, collects alignment evidence and reviews images, media sequences, sections, pages and journeys against UX rules. Use the [UX review guide](docs/UX-REVIEW.md) to compare a new recording with the previous findings. You can use a local reviewer or explicitly send selected screenshots to a vision model through OpenRouter.
 
-> **Where this is going:** this repo is the first building block of a branch-exploring QA runner. See [`docs/VISION.md`](docs/VISION.md) for the target system and [`docs/ROADMAP.md`](docs/ROADMAP.md) for what exists today and what comes next.
-
-This is the first standalone component of the external QA tool. It collects rendered browser geometry and builds alignment evidence for an AI agent or a person to review. The library contains no Girl Math-specific selectors or app dependencies. The supplied app-specific example is separate from its core code.
-
-The first implementation supports alignment evidence for catalog check `UI06`. It does not implement the other 63 checks, the agent swarm, the shared path explorer or the OpenRouter model runner. The registry in `checks/catalog.json` keeps those checks visible as planned work.
+The reviewer explains what a viewer would understand from each piece and checks whether its content and design support that story. Use `--checks` for detailed interaction checks. They are separate from the individual measurement checks in `checks/catalog.json`. See the [vision](docs/VISION.md) and [roadmap](docs/ROADMAP.md) for the broader plan.
 
 ## The report exposes what the page rendered.
 
